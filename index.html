@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI聊天应用</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部区域 -->
+        <header class="app-header">
+            <h1>AI聊天助手</h1>
+            <button id="settingsBtn" class="settings-btn">⚙️ 设置</button>
+        </header>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-container">
+            <div id="messageQueue" class="message-queue">
+                <!-- 消息将在这里显示 -->
+                <div class="welcome-message">
+                    <p>欢迎使用AI聊天助手！请先配置您的API设置。</p>
+                </div>
+            </div>
+            
+            <!-- 消息输入区域 -->
+            <div class="input-container">
+                <input type="text" id="messageInput" class="message-input" placeholder="输入您的消息..." disabled>
+                <button id="sendBtn" class="send-btn" disabled>发送</button>
+            </div>
+        </main>
+
+        <!-- 设置面板 -->
+        <div id="settingsPanel" class="settings-panel hidden">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>API 设置</h2>
+                    <button id="closeSettingsBtn" class="close-btn">×</button>
+                </div>
+                
+                <form id="settingsForm" class="settings-form">
+                    <div class="form-group">
+                        <label for="apiUrl">API地址:</label>
+                        <input type="url" id="apiUrl" name="apiUrl" required placeholder="https://api.example.com/v1/chat">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apiKey">API密钥:</label>
+                        <input type="password" id="apiKey" name="apiKey" required placeholder="输入您的API密钥">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modelName">模型名称:</label>
+                        <input type="text" id="modelName" name="modelName" required placeholder="gpt-3.5-turbo">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">保存配置</button>
+                        <button type="button" id="cancelBtn" class="cancel-btn">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>处理中...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
